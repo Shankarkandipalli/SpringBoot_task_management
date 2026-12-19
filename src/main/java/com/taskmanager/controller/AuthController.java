@@ -1,0 +1,41 @@
+package com.taskmanager.controller;
+
+import com.taskmanager.dtos.ApiResponse;
+import com.taskmanager.dtos.LoginRequest;
+import com.taskmanager.service.AuthService;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.validation.Valid;
+import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+@RequiredArgsConstructor
+@Slf4j
+@RestController
+@RequestMapping("/api/auth")
+public class AuthController {
+
+    private final AuthService authService;
+
+
+    @PostMapping("/login")
+    public ResponseEntity<ApiResponse<?>> login(
+            @Valid @RequestBody LoginRequest loginRequest, HttpServletRequest request) {
+        log.info("Login request received for email: {}", loginRequest.getEmail());
+        ApiResponse<?> response = authService.login(loginRequest,request);
+        return new ResponseEntity<>(response, HttpStatus.OK) ;
+    }
+
+    @PostMapping("/register")
+    public ResponseEntity<ApiResponse<?>> register(@Valid @RequestBody LoginRequest loginRequest) {
+        log.info("Register request received for email: {}", loginRequest.getEmail());
+        ApiResponse<?> response = authService.register(loginRequest);
+        return new ResponseEntity<>(response, HttpStatus.CREATED) ;
+    }
+
+}

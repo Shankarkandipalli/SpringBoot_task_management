@@ -3,9 +3,10 @@ package com.taskmanager.model;
 import com.taskmanager.enums.Category;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
+import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
-
+@Builder
 @AllArgsConstructor
 @NoArgsConstructor
 @Entity
@@ -21,7 +22,7 @@ public class Task {
 
     @Enumerated(EnumType.STRING)
     private Category category;
-    private boolean isCompleted=false;
+    private Boolean isCompleted;
     @ManyToOne
     @JoinColumn(name = "user_id")
     private User user;

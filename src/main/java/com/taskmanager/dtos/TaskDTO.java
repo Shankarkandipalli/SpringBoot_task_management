@@ -6,9 +6,10 @@ import com.taskmanager.enums.Category;
 import com.taskmanager.model.User;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
+import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
-
+@Builder
 @Data
 @AllArgsConstructor
 @NoArgsConstructor
@@ -19,6 +20,6 @@ public class TaskDTO {
     private String title;
     private String description;
     private Category category;
-    private boolean isCompleted;
+    private Boolean isCompleted;
     private UserDTO user;
 }
